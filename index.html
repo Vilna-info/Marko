@@ -241,7 +241,20 @@
             }
             container.appendChild(card);
         }
-
+        function playAudio() {
+            const audio = document.getElementById('hover-audio');
+            if (audio) {
+                audio.currentTime = 0; // Скидаємо час на початок
+                audio.play().catch(error => console.log("Автозаблоковано браузером:", error));
+            }
+        }
+        
+        function stopAudio() {
+            const audio = document.getElementById('hover-audio');
+            if (audio) {
+                audio.pause();
+            }
+        }
         function switchView(viewId) {
             document.querySelectorAll('.content-view').forEach(v => v.classList.remove('active'));
             document.getElementById('view-' + viewId).classList.add('active');
